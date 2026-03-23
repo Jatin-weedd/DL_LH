@@ -10,8 +10,8 @@
         <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
-        <link rel="stylesheet" href="css/leaflet-search.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
         <style>
         html, body, #map {
             width: 100%;
@@ -37,12 +37,12 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="js/leaflet-search.js"></script>
+        <script src="js/leaflet-measure.js"></script>
         <script src="data/Districts_1.js"></script>
         <script src="data/LehDelhiTrack_2.js"></script>
         <script src="data/DelhiLehTrack_3.js"></script>
-        <script src="data/300KmLD_4.js"></script>
-        <script src="data/300KmDL_5.js"></script>
+        <script src="data/MilestoneLD_4.js"></script>
+        <script src="data/MilestoneDL_5.js"></script>
         <script src="data/TollPlazaz_6.js"></script>
         <script src="data/Petrol_CNGStation_7.js"></script>
         <script src="data/EVChargingStations_8.js"></script>
@@ -52,7 +52,7 @@
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[28.493374274999997,70.7943579083175],[34.302046725,83.61540109168251]]);
+        }).fitBounds([[28.4946545,70.8174537404943],[34.302015499999996,83.6356022595057]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -120,15 +120,25 @@
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
+        var measureControl = new L.Control.Measure({
+            position: 'topleft',
+            primaryLengthUnit: 'meters',
+            secondaryLengthUnit: 'kilometers',
+            primaryAreaUnit: 'sqmeters',
+            secondaryAreaUnit: 'hectares'
+        });
+        measureControl.addTo(map);
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0].innerHTML = '';
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
             map.setMaxBounds(map.getBounds());
             map.setMinZoom(map.getZoom());
         }
-        map.createPane('pane_BaseMap_0');
-        map.getPane('pane_BaseMap_0').style.zIndex = 400;
-        var layer_BaseMap_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-            pane: 'pane_BaseMap_0',
+        map.createPane('pane_Map_0');
+        map.getPane('pane_Map_0').style.zIndex = 400;
+        var layer_Map_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            pane: 'pane_Map_0',
             opacity: 1.0,
             attribution: '<a href="https://www.google.at/permissions/geoguidelines/attr-guide.html">Map data ©2015 Google</a>',
             minZoom: 1,
@@ -136,8 +146,8 @@
             minNativeZoom: 0,
             maxNativeZoom: 20
         });
-        layer_BaseMap_0;
-        map.addLayer(layer_BaseMap_0);
+        layer_Map_0;
+        map.addLayer(layer_Map_0);
         function pop_Districts_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -426,7 +436,7 @@
         });
         bounds_group.addLayer(layer_DelhiLehTrack_3);
         map.addLayer(layer_DelhiLehTrack_3);
-        function pop_300KmLD_4(feature, layer) {
+        function pop_MilestoneLD_4(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -481,197 +491,125 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_300KmLD_4_0() {
+        function style_MilestoneLD_4_0() {
             return {
-                pane: 'pane_300KmLD_4',
+                pane: 'pane_MilestoneLD_4',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/300KmLD_4.svg',
-            iconSize: [31.919999999999998, 31.919999999999998]
-        }),
-                interactive: false,
-            }
-        }
-        map.createPane('pane_300KmLD_4');
-        map.getPane('pane_300KmLD_4').style.zIndex = 404;
-        map.getPane('pane_300KmLD_4').style['mix-blend-mode'] = 'normal';
-        var layer_300KmLD_4 = new L.geoJson(json_300KmLD_4, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_300KmLD_4',
-            layerName: 'layer_300KmLD_4',
-            pane: 'pane_300KmLD_4',
-            onEachFeature: pop_300KmLD_4,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.marker(latlng, style_300KmLD_4_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_300KmLD_4);
-        map.addLayer(layer_300KmLD_4);
-        function pop_300KmDL_5(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cmt'] !== null ? autolinker.link(String(feature.properties['cmt']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['desc'] !== null ? autolinker.link(String(feature.properties['desc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['src'] !== null ? autolinker.link(String(feature.properties['src']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_href'] !== null ? autolinker.link(String(feature.properties['link1_href']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_text'] !== null ? autolinker.link(String(feature.properties['link1_text']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_type'] !== null ? autolinker.link(String(feature.properties['link1_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_href'] !== null ? autolinker.link(String(feature.properties['link2_href']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_text'] !== null ? autolinker.link(String(feature.properties['link2_text']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_type'] !== null ? autolinker.link(String(feature.properties['link2_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['number'] !== null ? autolinker.link(String(feature.properties['number']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['type'] !== null ? autolinker.link(String(feature.properties['type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name_3'] !== null ? autolinker.link(String(feature.properties['name_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cmt_3'] !== null ? autolinker.link(String(feature.properties['cmt_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['desc_3'] !== null ? autolinker.link(String(feature.properties['desc_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['src_3'] !== null ? autolinker.link(String(feature.properties['src_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_hr_1'] !== null ? autolinker.link(String(feature.properties['link1_hr_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_te_1'] !== null ? autolinker.link(String(feature.properties['link1_te_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_ty_1'] !== null ? autolinker.link(String(feature.properties['link1_ty_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_hr_1'] !== null ? autolinker.link(String(feature.properties['link2_hr_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_te_1'] !== null ? autolinker.link(String(feature.properties['link2_te_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_ty_1'] !== null ? autolinker.link(String(feature.properties['link2_ty_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['number_3'] !== null ? autolinker.link(String(feature.properties['number_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['type_3'] !== null ? autolinker.link(String(feature.properties['type_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name_2'] !== null ? autolinker.link(String(feature.properties['name_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cmt_2'] !== null ? autolinker.link(String(feature.properties['cmt_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['desc_2'] !== null ? autolinker.link(String(feature.properties['desc_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['src_2'] !== null ? autolinker.link(String(feature.properties['src_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_hr_2'] !== null ? autolinker.link(String(feature.properties['link1_hr_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_te_2'] !== null ? autolinker.link(String(feature.properties['link1_te_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link1_ty_2'] !== null ? autolinker.link(String(feature.properties['link1_ty_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_hr_2'] !== null ? autolinker.link(String(feature.properties['link2_hr_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_te_2'] !== null ? autolinker.link(String(feature.properties['link2_te_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['link2_ty_2'] !== null ? autolinker.link(String(feature.properties['link2_ty_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['number_2'] !== null ? autolinker.link(String(feature.properties['number_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['type_2'] !== null ? autolinker.link(String(feature.properties['type_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['distance'] !== null ? autolinker.link(String(feature.properties['distance']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['angle'] !== null ? autolinker.link(String(feature.properties['angle']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_300KmDL_5_0() {
-            return {
-                pane: 'pane_300KmDL_5',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/300KmDL_5.svg',
+            iconUrl: 'markers/MilestoneLD_4.svg',
             iconSize: [30.4, 30.4]
         }),
                 interactive: false,
             }
         }
-        map.createPane('pane_300KmDL_5');
-        map.getPane('pane_300KmDL_5').style.zIndex = 405;
-        map.getPane('pane_300KmDL_5').style['mix-blend-mode'] = 'normal';
-        var layer_300KmDL_5 = new L.geoJson(json_300KmDL_5, {
+        map.createPane('pane_MilestoneLD_4');
+        map.getPane('pane_MilestoneLD_4').style.zIndex = 404;
+        map.getPane('pane_MilestoneLD_4').style['mix-blend-mode'] = 'normal';
+        var layer_MilestoneLD_4 = new L.geoJson(json_MilestoneLD_4, {
             attribution: '',
             interactive: false,
-            dataVar: 'json_300KmDL_5',
-            layerName: 'layer_300KmDL_5',
-            pane: 'pane_300KmDL_5',
-            onEachFeature: pop_300KmDL_5,
+            dataVar: 'json_MilestoneLD_4',
+            layerName: 'layer_MilestoneLD_4',
+            pane: 'pane_MilestoneLD_4',
+            onEachFeature: pop_MilestoneLD_4,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.marker(latlng, style_300KmDL_5_0(feature));
+                return L.marker(latlng, style_MilestoneLD_4_0(feature));
             },
         });
-        bounds_group.addLayer(layer_300KmDL_5);
-        map.addLayer(layer_300KmDL_5);
+        bounds_group.addLayer(layer_MilestoneLD_4);
+        map.addLayer(layer_MilestoneLD_4);
+        function pop_MilestoneDL_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cmt'] !== null ? autolinker.link(String(feature.properties['cmt']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['desc'] !== null ? autolinker.link(String(feature.properties['desc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['src'] !== null ? autolinker.link(String(feature.properties['src']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link1_href'] !== null ? autolinker.link(String(feature.properties['link1_href']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link1_text'] !== null ? autolinker.link(String(feature.properties['link1_text']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link1_type'] !== null ? autolinker.link(String(feature.properties['link1_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link2_href'] !== null ? autolinker.link(String(feature.properties['link2_href']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link2_text'] !== null ? autolinker.link(String(feature.properties['link2_text']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['link2_type'] !== null ? autolinker.link(String(feature.properties['link2_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['number'] !== null ? autolinker.link(String(feature.properties['number']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['type'] !== null ? autolinker.link(String(feature.properties['type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['distance'] !== null ? autolinker.link(String(feature.properties['distance']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['angle'] !== null ? autolinker.link(String(feature.properties['angle']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_MilestoneDL_5_0() {
+            return {
+                pane: 'pane_MilestoneDL_5',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/MilestoneDL_5.svg',
+            iconSize: [30.4, 30.4]
+        }),
+                interactive: false,
+            }
+        }
+        map.createPane('pane_MilestoneDL_5');
+        map.getPane('pane_MilestoneDL_5').style.zIndex = 405;
+        map.getPane('pane_MilestoneDL_5').style['mix-blend-mode'] = 'normal';
+        var layer_MilestoneDL_5 = new L.geoJson(json_MilestoneDL_5, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_MilestoneDL_5',
+            layerName: 'layer_MilestoneDL_5',
+            pane: 'pane_MilestoneDL_5',
+            onEachFeature: pop_MilestoneDL_5,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_MilestoneDL_5_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_MilestoneDL_5);
+        map.addLayer(layer_MilestoneDL_5);
         function pop_TollPlazaz_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -975,12 +913,12 @@
             {label: '<img src="legend/EVChargingStations_8.png" /> EV Charging Stations', layer: layer_EVChargingStations_8},
             {label: '<img src="legend/Petrol_CNGStation_7.png" /> Petrol_CNG Station', layer: layer_Petrol_CNGStation_7},
             {label: '<img src="legend/TollPlazaz_6.png" /> Toll Plazaz', layer: layer_TollPlazaz_6},
-            {label: '<img src="legend/300KmDL_5.png" /> 300 Km (D-L)', layer: layer_300KmDL_5},
-            {label: '<img src="legend/300KmLD_4.png" /> 300 Km (L-D)', layer: layer_300KmLD_4},
+            {label: '<img src="legend/MilestoneDL_5.png" /> Milestone(D-L)', layer: layer_MilestoneDL_5},
+            {label: '<img src="legend/MilestoneLD_4.png" /> Milestone(L-D)', layer: layer_MilestoneLD_4},
             {label: '<img src="legend/DelhiLehTrack_3.png" /> Delhi-Leh Track', layer: layer_DelhiLehTrack_3},
             {label: '<img src="legend/LehDelhiTrack_2.png" /> Leh-Delhi Track', layer: layer_LehDelhiTrack_2},
             {label: '<img src="legend/Districts_1.png" /> Districts', layer: layer_Districts_1},
-            {label: "Base Map", layer: layer_BaseMap_0, radioGroup: 'bm' },]
+            {label: "Map", layer: layer_Map_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -1042,16 +980,6 @@
             }  
         });       
         setBounds();
-        map.addControl(new L.Control.Search({
-            layer: layer_Districts_1,
-            initial: false,
-            hideMarkerOnCollapse: true,
-            propertyName: 'fid'}));
-        if (typeof url === 'undefined') {
-            document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
-        } else {
-            document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
-        }
         </script>        
     </body>
 </html>
